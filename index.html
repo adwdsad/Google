@@ -1,0 +1,478 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Скачать Google Chrome | Официальный установщик</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            color: #f1f5f9;
+        }
+
+        /* главная карточка */
+        .chrome-card {
+            max-width: 700px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            border-radius: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            transition: transform 0.2s ease;
+        }
+
+        .chrome-card:hover {
+            transform: translateY(-4px);
+        }
+
+        /* шапка с логотипом и цветами Chrome */
+        .card-header {
+            padding: 2.2rem 2rem 1.5rem;
+            text-align: center;
+            background: linear-gradient(120deg, rgba(66, 133, 244, 0.15) 0%, rgba(219, 68, 55, 0.1) 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .chrome-logo {
+            display: flex;
+            justify-content: center;
+            gap: 0;
+            margin-bottom: 1.2rem;
+        }
+
+        .chrome-circle {
+            width: 80px;
+            height: 80px;
+            background: conic-gradient(from 0deg, #4285f4 0deg 90deg, #ea4335 90deg 180deg, #fbbc04 180deg 270deg, #34a853 270deg 360deg);
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .chrome-circle::before {
+            content: "";
+            position: absolute;
+            width: 35px;
+            height: 35px;
+            background: white;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: inset 0 0 0 3px #1a73e8;
+        }
+
+        .card-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-header .tagline {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* тело */
+        .card-body {
+            padding: 2rem;
+        }
+
+        .detect-box {
+            background: rgba(255,255,255,0.03);
+            border-radius: 1.5rem;
+            padding: 1rem 1.2rem;
+            margin-bottom: 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .os-badge {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #0f172a;
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+        }
+
+        .os-badge i {
+            font-size: 1.5rem;
+        }
+
+        .os-badge span {
+            font-weight: 500;
+        }
+
+        .version-info {
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+        /* кнопки */
+        .download-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            background: linear-gradient(105deg, #1a73e8, #0d47a1);
+            border: none;
+            width: 100%;
+            padding: 1.1rem 1rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 3rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Inter', sans-serif;
+            color: white;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 20px rgba(26, 115, 232, 0.3);
+        }
+
+        .download-btn i {
+            font-size: 1.4rem;
+        }
+
+        .download-btn:hover {
+            background: linear-gradient(105deg, #0d5bba, #0a3e7c);
+            transform: scale(1.01);
+            box-shadow: 0 12px 28px rgba(26, 115, 232, 0.4);
+        }
+
+        .download-btn:active {
+            transform: scale(0.98);
+        }
+
+        .alt-link {
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .alt-link a {
+            color: #8ab4f8;
+            text-decoration: none;
+            font-size: 0.85rem;
+            border-bottom: 1px dashed #8ab4f8;
+        }
+
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            margin: 1.8rem 0 1rem;
+            justify-content: center;
+        }
+
+        .feature {
+            background: rgba(255,255,255,0.03);
+            border-radius: 1.2rem;
+            padding: 0.6rem 1rem;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #cbd5e1;
+        }
+
+        .feature i {
+            font-size: 1rem;
+            color: #fbbc04;
+        }
+
+        .security-note {
+            background: rgba(0,0,0,0.3);
+            border-radius: 1rem;
+            padding: 0.8rem;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #94a3b8;
+            margin-top: 1.5rem;
+        }
+
+        .footer {
+            background: rgba(0,0,0,0.2);
+            padding: 1rem;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #5b6e8c;
+        }
+
+        @media (max-width: 550px) {
+            .card-body {
+                padding: 1.5rem;
+            }
+            .detect-box {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="chrome-card">
+    <div class="card-header">
+        <div class="chrome-logo">
+            <div class="chrome-circle"></div>
+        </div>
+        <h1>Google Chrome</h1>
+        <div class="tagline">Быстрый, безопасный, современный браузер от Google</div>
+    </div>
+
+    <div class="card-body">
+        <!-- Блок определения системы -->
+        <div class="detect-box" id="osDetectBox">
+            <div class="os-badge" id="osBadge">
+                <i class="fas fa-desktop"></i>
+                <span id="osName">Определение...</span>
+            </div>
+            <div class="version-info" id="versionInfo">
+                <i class="fas fa-sync-alt fa-fw"></i> Актуальная версия
+            </div>
+        </div>
+
+        <!-- Главная кнопка скачивания -->
+        <button class="download-btn" id="downloadBtn">
+            <i class="fab fa-chrome"></i> Скачать Chrome
+            <i class="fas fa-download"></i>
+        </button>
+
+        <div class="alt-link">
+            <a href="#" id="altDownloadLink">или скачать для другой ОС →</a>
+        </div>
+
+        <!-- Особенности -->
+        <div class="features">
+            <div class="feature"><i class="fas fa-shield-alt"></i> Безопасность</div>
+            <div class="feature"><i class="fas fa-tachometer-alt"></i> Высокая скорость</div>
+            <div class="feature"><i class="fab fa-google"></i> Интеграция с сервисами</div>
+            <div class="feature"><i class="fas fa-code"></i> Для разработчиков</div>
+        </div>
+
+        <div class="security-note">
+            <i class="fas fa-lock"></i> Официальный установщик с серверов Google • Автоматическое обновление
+        </div>
+    </div>
+    <div class="footer">
+        © Google Chrome — Загрузка с официального сайта
+    </div>
+</div>
+
+<script>
+    (function() {
+        // Функция определения ОС (клиентская)
+        function getOperatingSystem() {
+            const platform = navigator.userAgent;
+            if (platform.indexOf('Win') !== -1) return 'windows';
+            if (platform.indexOf('Mac') !== -1) return 'mac';
+            if (platform.indexOf('Linux') !== -1) return 'linux';
+            if (platform.indexOf('Android') !== -1) return 'android';
+            if (/(iPhone|iPad|iPod)/.test(platform)) return 'ios';
+            return 'windows'; // fallback
+        }
+
+        // Читабельные названия + иконки
+        const osMap = {
+            windows: { name: 'Windows (64-bit)', icon: 'fab fa-windows', downloadUrl: 'https://www.google.com/chrome/thank-you.html?standalone=1&platform=win64' },
+            mac: { name: 'macOS', icon: 'fab fa-apple', downloadUrl: 'https://www.google.com/chrome/thank-you.html?platform=mac' },
+            linux: { name: 'Linux (.deb / .rpm)', icon: 'fab fa-linux', downloadUrl: 'https://www.google.com/chrome/thank-you.html?platform=linux' },
+            android: { name: 'Android', icon: 'fab fa-android', downloadUrl: 'https://play.google.com/store/apps/details?id=com.android.chrome' },
+            ios: { name: 'iOS / iPadOS', icon: 'fab fa-apple', downloadUrl: 'https://apps.apple.com/app/id535886823' }
+        };
+
+        // прямые ссылки на официальные offline-установщики (более надёжные fallback)
+        const directLinks = {
+            windows: 'https://dl.google.com/chrome/install/latest/chrome_installer.exe',
+            windows64: 'https://dl.google.com/tag/s/installdataindex/update2/installers/ChromeSetup.exe',  // автоопределение
+            mac: 'https://dl.google.com/chrome/mac/stable/GGRO/googlechrome.dmg',
+            linux_deb: 'https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb',
+            linux_rpm: 'https://dl.google.com/linux/direct/google-chrome-stable_current_x86_64.rpm'
+        };
+
+        const currentOS = getOperatingSystem();
+        const osData = osMap[currentOS];
+
+        // обновляем интерфейс в зависимости от ОС
+        const osBadgeSpan = document.getElementById('osName');
+        const osIcon = document.querySelector('#osBadge i');
+        if (osBadgeSpan && osData) {
+            osBadgeSpan.innerText = osData.name;
+            if (osIcon) osIcon.className = osData.icon;
+        }
+
+        // функция получения ссылки для скачивания (согласно ОС)
+        function getDownloadUrl() {
+            if (currentOS === 'windows') return directLinks.windows;
+            if (currentOS === 'mac') return directLinks.mac;
+            if (currentOS === 'linux') return directLinks.linux_deb;   // предлагаем .deb, пользователь может выбрать
+            if (currentOS === 'android') return osData.downloadUrl;
+            if (currentOS === 'ios') return osData.downloadUrl;
+            return 'https://www.google.com/chrome/';
+        }
+
+        // основная ссылка для кнопки
+        let activeDownloadUrl = getDownloadUrl();
+
+        // Обновляем иконку версии / доп.инфу
+        const versionInfoSpan = document.getElementById('versionInfo');
+        if (versionInfoSpan) {
+            if (currentOS === 'windows') versionInfoSpan.innerHTML = '<i class="fas fa-check-circle"></i> Офлайн-установщик для Windows';
+            else if (currentOS === 'mac') versionInfoSpan.innerHTML = '<i class="fas fa-check-circle"></i> macOS Intel + Apple Silicon';
+            else if (currentOS === 'linux') versionInfoSpan.innerHTML = '<i class="fas fa-terminal"></i> .deb пакет (Ubuntu/Debian)';
+            else versionInfoSpan.innerHTML = '<i class="fab fa-chrome"></i> Официальная страница загрузки';
+        }
+
+        // Кнопка скачивания
+        const downloadBtn = document.getElementById('downloadBtn');
+        if (downloadBtn) {
+            downloadBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                // Открываем ссылку для скачивания
+                window.open(activeDownloadUrl, '_blank');
+                // показать небольшой фидбек
+                const originalText = downloadBtn.innerHTML;
+                downloadBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Перенаправление...';
+                setTimeout(() => {
+                    downloadBtn.innerHTML = originalText;
+                }, 1500);
+            });
+        }
+
+        // альтернативная ссылка "для другой ОС" — показывает выборку
+        const altLink = document.getElementById('altDownloadLink');
+        if (altLink) {
+            altLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                // создадим простое модальное окно? Для простоты — открываем страницу выбора ОС Google
+                // либо покажем информационный блок. Сделаем красивое уведомление:
+                showOsSelector();
+            });
+        }
+
+        // функция для выбора ОС (простой диалог)
+        function showOsSelector() {
+            // создаём элемент поверх (lightweight)
+            const existingModal = document.querySelector('.os-selector-modal');
+            if (existingModal) existingModal.remove();
+
+            const modal = document.createElement('div');
+            modal.className = 'os-selector-modal';
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.8);
+                backdrop-filter: blur(8px);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 10000;
+                font-family: 'Inter', sans-serif;
+            `;
+            modal.innerHTML = `
+                <div style="background: #1e293b; border-radius: 2rem; max-width: 360px; width: 90%; padding: 1.8rem; text-align: center; border: 1px solid #334155;">
+                    <h3 style="margin-bottom: 1.2rem; color:white;"><i class="fab fa-chrome"></i> Выберите платформу</h3>
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <button data-os="windows" class="os-choice-btn" style="background:#2d3748; border:none; padding:12px; border-radius:40px; color:white; font-weight:500; cursor:pointer;"><i class="fab fa-windows"></i> Windows (64-bit)</button>
+                        <button data-os="mac" class="os-choice-btn" style="background:#2d3748; border:none; padding:12px; border-radius:40px; color:white; font-weight:500; cursor:pointer;"><i class="fab fa-apple"></i> macOS</button>
+                        <button data-os="linux_deb" class="os-choice-btn" style="background:#2d3748; border:none; padding:12px; border-radius:40px; color:white; font-weight:500; cursor:pointer;"><i class="fab fa-linux"></i> Linux (.deb)</button>
+                        <button data-os="linux_rpm" class="os-choice-btn" style="background:#2d3748; border:none; padding:12px; border-radius:40px; color:white; font-weight:500; cursor:pointer;"><i class="fab fa-linux"></i> Linux (.rpm)</button>
+                        <button data-os="android" class="os-choice-btn" style="background:#2d3748; border:none; padding:12px; border-radius:40px; color:white; font-weight:500; cursor:pointer;"><i class="fab fa-android"></i> Android</button>
+                        <button data-os="ios" class="os-choice-btn" style="background:#2d3748; border:none; padding:12px; border-radius:40px; color:white; font-weight:500; cursor:pointer;"><i class="fab fa-apple"></i> iOS</button>
+                    </div>
+                    <button id="closeOsModal" style="margin-top: 1.2rem; background:transparent; border:1px solid #5b6e8c; padding:8px; border-radius:40px; color:#cbd5e1; cursor:pointer;">Отмена</button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+
+            const closeModal = () => modal.remove();
+            document.getElementById('closeOsModal')?.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+            // Обработчики кнопок ОС
+            const btns = modal.querySelectorAll('.os-choice-btn');
+            btns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const osType = btn.getAttribute('data-os');
+                    let newUrl = '';
+                    if (osType === 'windows') newUrl = directLinks.windows;
+                    else if (osType === 'mac') newUrl = directLinks.mac;
+                    else if (osType === 'linux_deb') newUrl = directLinks.linux_deb;
+                    else if (osType === 'linux_rpm') newUrl = directLinks.linux_rpm;
+                    else if (osType === 'android') newUrl = 'https://play.google.com/store/apps/details?id=com.android.chrome';
+                    else if (osType === 'ios') newUrl = 'https://apps.apple.com/app/id535886823';
+                    
+                    if (newUrl) {
+                        activeDownloadUrl = newUrl;
+                        // обновляем внешний вид главной кнопки и подсказку
+                        const osNameSpan = document.getElementById('osName');
+                        if (osType === 'windows') osNameSpan.innerText = 'Windows (64-bit)';
+                        else if (osType === 'mac') osNameSpan.innerText = 'macOS';
+                        else if (osType === 'linux_deb') osNameSpan.innerText = 'Linux (.deb)';
+                        else if (osType === 'linux_rpm') osNameSpan.innerText = 'Linux (.rpm)';
+                        else if (osType === 'android') osNameSpan.innerText = 'Android';
+                        else if (osType === 'ios') osNameSpan.innerText = 'iOS';
+                        const iconElem = document.querySelector('#osBadge i');
+                        if (iconElem) {
+                            if (osType === 'windows') iconElem.className = 'fab fa-windows';
+                            else if (osType === 'mac') iconElem.className = 'fab fa-apple';
+                            else if (osType.includes('linux')) iconElem.className = 'fab fa-linux';
+                            else if (osType === 'android') iconElem.className = 'fab fa-android';
+                            else if (osType === 'ios') iconElem.className = 'fab fa-apple';
+                        }
+                        if (versionInfoSpan) {
+                            if (osType === 'windows') versionInfoSpan.innerHTML = '<i class="fas fa-check-circle"></i> Офлайн-установщик';
+                            else if (osType === 'mac') versionInfoSpan.innerHTML = '<i class="fas fa-check-circle"></i> macOS DMG';
+                            else if (osType === 'linux_deb') versionInfoSpan.innerHTML = '<i class="fab fa-ubuntu"></i> Debian/Ubuntu';
+                            else if (osType === 'linux_rpm') versionInfoSpan.innerHTML = '<i class="fab fa-redhat"></i> Fedora/RHEL';
+                            else versionInfoSpan.innerHTML = '<i class="fab fa-chrome"></i> Магазин приложений';
+                        }
+                        window.open(newUrl, '_blank');
+                        closeModal();
+                    }
+                });
+            });
+        }
+
+        // Дополнительно для Linux — можно предложить выбор между .deb и .rpm в основном интерфейсе
+        if (currentOS === 'linux') {
+            // доп кнопка или ссылка, но оставим селектор, который уже есть выше.
+            const altLinkElem = altLink;
+            if (altLinkElem) altLinkElem.innerText = 'Выбрать версию Linux (.deb / .rpm) →';
+        }
+
+        // Безопасное обновление: если нажали и нужно отследить версию
+        // При клике на основную кнопку используем актуальную ссылку
+    })();
+</script>
+</body>
+</html>
+```
